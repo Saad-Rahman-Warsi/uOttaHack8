@@ -1,0 +1,20 @@
+server:
+  port: 9051
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://registry-service:8761/eureka/ # registry-service
+  instance:
+    preferIpAddress: true
+
+spring:
+  application:
+    name: timeofbus
+  cloud:
+    kubernetes:
+      reload:
+        enabled: true
+

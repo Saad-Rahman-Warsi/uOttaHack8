@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: apigateway-route
+  namespace: saadrahmanwarsi-dev
+spec:
+  to:
+    name: apigateway-service
+    weight: 100
+    kind: Service
+  host: apigateway-route-saadrahmanwarsi-dev.apps.rm2.thpm.p1.openshiftapps.com
+  path: ''
+  port:
+    targetPort: 9391
+  alternateBackends: []

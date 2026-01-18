@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: sendpost-route
+  namespace: saadrahmanwarsi-dev
+spec:
+  to:
+    name: sendpost-service
+    weight: 100
+    kind: Service
+  host: sendpost-route-saadrahmanwarsi-dev.apps.rm2.thpm.p1.openshiftapps.com
+  path: ''
+  port:
+    targetPort: 9067
+  alternateBackends: []

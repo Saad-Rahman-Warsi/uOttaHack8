@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ocbustracker-ui-deployment
+spec:
+  selector:
+    matchLabels:
+      app: ocbustracker
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: ocbustracker
+    spec:
+      containers:
+      - name: ocbustracker-ui-container
+        image: saadrahmanwarsi/ocbustracker:1.1.2
+        ports:
+        - containerPort: 8080
